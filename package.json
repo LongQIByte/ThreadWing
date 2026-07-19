@@ -1,0 +1,36 @@
+{
+  "name": "threadwing",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "A phone-first control deck for local coding-agent tasks.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LongQIByte/ThreadWing.git"
+  },
+  "homepage": "https://github.com/LongQIByte/ThreadWing#readme",
+  "bugs": {
+    "url": "https://github.com/LongQIByte/ThreadWing/issues"
+  },
+  "keywords": [
+    "codex",
+    "remote-control",
+    "pwa",
+    "voice-input"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && for file in lib/*.js public/js/*.js scripts/*.js; do node --check \"$file\"; done",
+    "test:unit": "node --test test/*.test.js",
+    "test:protocol": "node scripts/protocol-smoke.js",
+    "test:completion": "node scripts/completion-smoke.js",
+    "test": "npm run check && npm run test:unit && npm run test:protocol"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}

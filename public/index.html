@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <meta name="theme-color" content="#0b0d14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ThreadWing" />
+    <title>ThreadWing · Agent Control Deck</title>
+    <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/overlays.css" />
+    <link rel="stylesheet" href="./css/settings-interaction.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8" /></symbol>
+      <symbol id="i-input" viewBox="0 0 24 24"><path d="M5 6h14v12H5zM8 10h8M8 14h5" /></symbol>
+      <symbol id="i-review" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="m15 15 4 4M8.5 11l1.7 1.7 3.3-3.4" /></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M18 8a7 7 0 1 0 .5 7M18 4v4h-4" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="3.5" width="7" height="12" rx="3.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1A8 8 0 0 0 14.8 6L14.5 3h-5L9.2 6a8 8 0 0 0-1.7 1L5.1 6 3 9.5 5.1 11a7 7 0 0 0 0 2L3 14.5 5.1 18l2.4-1a8 8 0 0 0 1.7 1l.3 3h5l.3-3a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1Z" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 5 16 7-16 7 3-7-3-7Z"/><path d="M7 12h13" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 1 0 .3 7M19 4v4h-4" /></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 10v4h3l4 4V6L8 10H5ZM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></symbol>
+      <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M5 8v8M2.5 10v4M19 8v8M21.5 10v4" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" /></symbol>
+    </svg>
+
+    <main class="console-shell" id="app">
+      <header class="topbar">
+        <div class="brand" aria-label="ThreadWing control deck" data-i18n-aria="brand.aria">
+          <img class="brand-mark" src="./assets/icon-192.png" alt="" />
+          <span class="brand-name">THREAD<b>WING</b></span>
+        </div>
+
+        <button class="thread-switch" type="button" data-action="threads" aria-label="Switch agent tasks" data-i18n-aria="aria.switchTasks">
+          <span class="thread-state" id="threadState"></span>
+          <span class="thread-copy">
+            <strong id="threadTitle" data-i18n="tasks.loading">Loading tasks…</strong>
+            <small id="threadFolder">Agent</small>
+          </span>
+          <svg><use href="#i-chevron" /></svg>
+        </button>
+
+        <div class="top-actions">
+          <button class="link-status" id="linkStatus" type="button" data-action="settings">
+            <span></span><b id="linkLabel">Connecting</b>
+          </button>
+          <button class="language-toggle" id="languageToggle" type="button" data-action="toggle-language" aria-label="Switch to Chinese">
+            <span id="languageLabel">中文</span>
+          </button>
+          <button class="icon-button" type="button" data-action="settings" aria-label="Open settings" data-i18n-aria="aria.settings">
+            <svg><use href="#i-settings" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hardware-deck" aria-label="ThreadWing agent control deck" data-i18n-aria="aria.deck">
+        <section class="key-bank" aria-label="Quick controls" data-i18n-aria="aria.quickControls">
+          <button class="hardware-key key-light" type="button" data-action="new-thread">
+            <svg><use href="#i-plus" /></svg><span data-i18n="actions.newTask">New task</span>
+          </button>
+          <button class="hardware-key" type="button" data-action="threads">
+            <svg><use href="#i-tasks" /></svg><span data-i18n="actions.tasks">Tasks</span>
+          </button>
+          <button class="hardware-key" type="button" data-action="composer">
+            <svg><use href="#i-input" /></svg><span data-i18n="actions.type">Type</span>
+          </button>
+          <button class="hardware-key" type="button" data-action="review">
+            <svg><use href="#i-review" /></svg><span data-i18n="actions.review">Review</span>
+          </button>
+          <button class="hardware-key" type="button" data-action="retry">
+            <svg><use href="#i-retry" /></svg><span data-i18n="actions.retry">Retry</span>
+          </button>
+          <button class="hardware-key key-stop" type="button" data-action="stop">
+            <svg><use href="#i-stop" /></svg><span data-i18n="actions.stop">Stop</span>
+          </button>
+        </section>
+
+        <section class="center-console">
+          <section class="live-display" id="liveDisplay" aria-label="Live agent output" data-i18n-aria="aria.liveOutput">
+            <div class="display-topline">
+              <span class="activity-indicator"><i></i><b id="activityLabel">Standby</b></span>
+              <span class="display-tools">
+                <span id="displayTime">--:--</span>
+                <button class="display-action" type="button" data-action="composer" aria-label="Open text input" data-i18n-aria="aria.openComposer"><svg><use href="#i-input" /></svg></button>
+              </span>
+            </div>
+            <div class="display-message empty" id="displayMessage" tabindex="0">Connected to your Mac. Hold the voice key or open text input to guide your agent.</div>
+            <span class="voice-wave" id="voiceWave" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+          </section>
+
+          <button class="voice-key" id="voiceKey" type="button" aria-label="Hold for voice input" data-i18n-aria="aria.voice">
+            <span class="voice-icon"><svg><use href="#i-mic" /></svg></span>
+            <span class="voice-copy"><strong id="voiceLabel">Hold to talk</strong><small id="voiceHint">Release to send</small></span>
+            <span class="voice-level" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </section>
+
+        <section class="control-bank" aria-label="Reasoning controls" data-i18n-aria="aria.reasoningControls">
+          <div class="dial-card">
+            <div class="dial-heading"><span data-i18n="reasoning.title">Reasoning</span><strong id="effortLabel">Deep</strong></div>
+            <div class="dial" id="effortDial" role="slider" tabindex="0" aria-label="Reasoning effort" data-i18n-aria="aria.reasoning" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2">
+              <span class="dial-ticks"></span>
+              <span class="dial-well">
+                <span class="dial-knob"><i></i></span>
+              </span>
+            </div>
+            <div class="effort-range"><span data-i18n="reasoning.fast">Fast</span><i></i><i></i><i class="active"></i><i></i><span data-i18n="reasoning.max">Max</span></div>
+          </div>
+
+          <button class="activity-card" type="button" data-action="threads">
+            <span class="activity-led" id="activityLed"></span>
+            <span><small data-i18n="activity.title">Current status</small><strong id="activityDetail">Ready</strong></span>
+            <svg><use href="#i-chevron" /></svg>
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <div class="sheet-layer" id="threadSheet" hidden>
+      <button class="sheet-scrim" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"></button>
+      <aside class="side-sheet">
+        <header class="sheet-header">
+          <div><h2 data-i18n="tasks.title">Agent tasks</h2><p id="threadCount">Loading…</p></div>
+          <div class="sheet-header-actions">
+            <button class="icon-button" type="button" data-action="refresh-threads" aria-label="Refresh tasks" data-i18n-aria="aria.refreshTasks"><svg><use href="#i-refresh" /></svg></button>
+            <button class="icon-button" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"><svg><use href="#i-x" /></svg></button>
+          </div>
+        </header>
+        <label class="search-field"><svg><use href="#i-review" /></svg><input id="threadSearch" type="search" placeholder="Search tasks or folders" data-i18n-placeholder="tasks.search" autocomplete="off" /></label>
+        <div class="thread-list" id="threadList"></div>
+      </aside>
+    </div>
+
+    <div class="sheet-layer" id="composerSheet" hidden>
+      <button class="sheet-scrim" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"></button>
+      <form class="composer-card" id="composerForm">
+        <header class="sheet-header">
+          <div><h2 data-i18n="composer.title">Send to agent</h2><p id="composerThread">Current task</p></div>
+          <button class="icon-button" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"><svg><use href="#i-x" /></svg></button>
+        </header>
+        <textarea id="composerInput" rows="4" maxlength="20000" placeholder="Add a task, refine the request, or steer the agent while it is running…" data-i18n-placeholder="composer.placeholder"></textarea>
+        <div class="composer-actions">
+          <span><kbd>⌘</kbd><kbd>↵</kbd> <span data-i18n="composer.shortcut">Send</span></span>
+          <button class="send-button" type="submit"><span data-i18n="composer.send">Send</span><svg><use href="#i-send" /></svg></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="sheet-layer" id="settingsSheet" hidden>
+      <button class="sheet-scrim" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"></button>
+      <aside class="settings-card">
+        <header class="sheet-header">
+          <div><h2 data-i18n="settings.title">Device &amp; feedback</h2><p data-i18n="settings.subtitle">Phone and Mac connect directly over your LAN</p></div>
+          <button class="icon-button" type="button" data-action="close-sheet" aria-label="Close" data-i18n-aria="aria.close"><svg><use href="#i-x" /></svg></button>
+        </header>
+        <section class="settings-section">
+          <span class="settings-label" data-i18n="settings.address">Phone access addresses</span>
+          <div class="address-list" id="addressList"><code data-i18n="settings.loading">Loading…</code></div>
+        </section>
+        <section class="settings-section setting-toggles">
+          <button class="setting-toggle active" id="soundToggle" type="button" data-action="toggle-sound">
+            <svg><use href="#i-volume" /></svg><span><strong data-i18n="settings.sound">Key sounds</strong><small data-i18n="settings.soundHint">Buttons, dial and status feedback</small></span><i></i>
+          </button>
+          <button class="setting-toggle active" id="hapticToggle" type="button" data-action="toggle-haptic">
+            <svg><use href="#i-vibrate" /></svg><span><strong data-i18n="settings.haptic">Haptic feedback</strong><small data-i18n="settings.hapticHint">Vibrates on supported phones</small></span><i></i>
+          </button>
+        </section>
+        <p class="connection-note" id="connectionNote">Connecting to Mac…</p>
+      </aside>
+    </div>
+
+    <div class="interaction-layer" id="interactionLayer" hidden>
+      <form class="interaction-card" id="interactionForm">
+        <span class="approval-light"></span>
+        <h2 id="interactionTitle">The agent needs approval</h2>
+        <p id="interactionDetail"></p>
+        <div id="questionFields"></div>
+        <div class="interaction-actions" id="approvalActions">
+          <button type="button" class="decline-button" data-action="decline-interaction" data-i18n="interaction.decline">Decline</button>
+          <button type="button" class="session-button" data-action="accept-session" data-i18n="interaction.session">Allow for task</button>
+          <button type="button" class="approve-button" data-action="accept-interaction" data-i18n="interaction.approve">Allow</button>
+        </div>
+        <button class="approve-button question-submit" id="questionSubmit" type="submit" hidden data-i18n="interaction.submit">Submit choice</button>
+      </form>
+    </div>
+
+    <button class="task-notice" id="taskNotice" type="button" data-action="open-completed-thread" hidden>
+      <span class="task-notice-mark"><svg><use href="#i-check" /></svg></span>
+      <span class="task-notice-copy"><small data-i18n="notice.completed">Task completed</small><strong id="taskNoticeTitle">Completed task</strong></span>
+      <span class="task-notice-action" data-i18n="notice.open">Open task</span>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="portrait-hint"><span>↻</span><strong data-i18n="portrait.hint">Use ThreadWing in landscape</strong></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
